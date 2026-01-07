@@ -1,3 +1,5 @@
+const sequence = require("./sequence.json");
+
 const sumo = require("node-sumo");
 const drone = sumo.createClient();
 
@@ -9,22 +11,101 @@ drone.connect(() => {
     drone.postureJumper();
   }
 
-  const SPEED = 50; // 0..100
-  const DRIVE_MS = 2000; // 3 seconds
-  const TICK_MS = 200; // re-issue command every 200ms
+  const { speed, tick, movements } = sequence;
+  const SPEED = speed; // 0..100
+  const TICK_MS = tick; // re-issue command every 200ms
 
-  // Keep sending forward() so the motors don't time out
-  const driveInterval = setInterval(() => {
-    drone.forward(SPEED);
-  }, TICK_MS);
+  for (let i = 0; i < movements.length; i++) {
+    const { action, time } = movements[i];
 
-  // Stop after DRIVE_MS
-  setTimeout(() => {
-    clearInterval(driveInterval);
-    drone.stop();
-    console.log("Stopped after 3 seconds.");
-    // Cleanly disconnect and exit
-    if (typeof drone.disconnect === "function") drone.disconnect();
-    process.exit(0);
-  }, DRIVE_MS);
+    function drive(direction, time) {
+      const driveInterval = setInterval(() => {
+        if (direction === "forward") {
+          drone.forward(SPEED);
+        } else {
+          drone.backward(SPEED);
+        }
+      }, TICK_MS);
+
+      setTimeout(() => {
+        clearInterval(driveInterval);
+        drone.stop();
+      }, time);
+    }
+
+    function turn(direction) {
+      if (direction === "left") {
+        drone.left(SPEED);
+      } else {
+        drone.right(SPEED);
+      }
+    }
+
+    switch (action) {
+      case "forward":
+        drive(action, time);
+        continue;
+      case "backward":
+        drive(action, time);
+        continue;
+      case "left":
+        turn("left");
+        continue;
+      case "right":
+        turn("right");
+        continue;
+      default:
+        console.log("Error occured");
+    }
+
+    if (i === movements.length - 1) {
+      drone.disconnect();
+      process.exit(0);
+    }
+  }
+
+  // for (const movement of movements) {
+  //     const { action, time } = movement;
+
+  //     function drive(direction, time) {
+
+  //       const driveInterval = setInterval(() => {
+  //         if (direction === "forward") {
+  //           drone.forward(SPEED)
+  //         } else {
+  //           drone.backward(SPEED)
+  //         }
+  //       }, TICK_MS);
+
+  //       setTimeout(() => {
+  //         clearInterval(driveInterval);
+  //         drone.stop();
+  //       }, time)
+  //     }
+
+  //     function turn(direction) {
+  //       if (direction === "left") {
+  //         drone.left(SPEED)
+  //       } else {
+  //         drone.right(SPEED)
+  //       }
+  //     }
+
+  //     switch (action) {
+  //       case "forward":
+  //             drive(action, time)
+  //             continue;
+  //         case "backward":
+  //             drive(action,time)
+  //             continue;
+  //         case "left":
+  //             turn("left")
+  //             continue;
+  //         case "right":
+  //             turn("right")
+  //             continue;
+  //         default:
+  //             console.log("Error occured");
+  //     }
+  // }
 });

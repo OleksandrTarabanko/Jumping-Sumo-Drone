@@ -1,11 +1,26 @@
 {
-  "tickMs": 100,
-  "segments": [
-    { "cmd": "forward", "value": 70, "ticks": 50 },
-    { "cmd": "right", "value": 40, "ticks": 7 },
-    { "cmd": "forward", "value": 50, "ticks": 10 },
-    { "cmd": "left", "value": 40, "ticks": 7 },
-    { "cmd": "backward", "value": 40, "ticks": 8 },
-    { "cmd": "stop", "value": 0, "ticks": 3 }
+  "speed": 50,
+  "tick": 200,
+  "movements": [
+    {
+      "action": "forward",
+      "time": 1000
+    },
+    {
+      "action": "backward",
+      "time": 1000
+    },
+    {
+      "action": "left"
+    },
+    {
+      "action": "right"
+    },
+    {
+      "action": "right"
+    },
+    {
+      "action": "left"
+    }
   ]
 }

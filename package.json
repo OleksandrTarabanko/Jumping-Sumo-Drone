@@ -1,4 +1,5 @@
 {
+  "type": "module",
   "dependencies": {
     "node-sumo": "github:alronz/node-sumo"
   }
