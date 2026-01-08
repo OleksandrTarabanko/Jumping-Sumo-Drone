@@ -7,20 +7,14 @@
       "time": 500
     },
     {
-      "action": "backward",
+      "action": "left"
+    },
+    {
+      "action": "right"
+    },
+    {
+      "action": "backwards",
       "time": 500
-    },
-    {
-      "action": "left"
-    },
-    {
-      "action": "right"
-    },
-    {
-      "action": "right"
-    },
-    {
-      "action": "left"
     }
   ]
 }

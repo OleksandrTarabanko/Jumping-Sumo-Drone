@@ -56,6 +56,10 @@ drone.connect(async () => {
     }
   }
 
+  
+  drone.animationsSpin();
+  await delay(1500);
+
   console.log("Sequence complete. Disconnecting...");
   drone.disconnect?.();
   process.exit(0);
