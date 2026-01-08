@@ -4,11 +4,11 @@
   "movements": [
     {
       "action": "forward",
-      "time": 1000
+      "time": 500
     },
     {
       "action": "backward",
-      "time": 1000
+      "time": 500
     },
     {
       "action": "left"
