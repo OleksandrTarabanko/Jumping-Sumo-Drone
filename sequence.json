@@ -1,20 +1,5 @@
 {
   "speed": 50,
   "tick": 200,
-  "movements": [
-    {
-      "action": "forward",
-      "time": 500
-    },
-    {
-      "action": "left"
-    },
-    {
-      "action": "right"
-    },
-    {
-      "action": "backwards",
-      "time": 500
-    }
-  ]
+  "movements": []
 }
